@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schopenhauer & Kierkegaard – Schema Completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cinzel:wght@400;500;600&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #07060400;
+  --bg-page:  #09080500;
+  --gold:     #c8a84b;
+  --gold-dim: #6a5820;
+  --gold-pale:#e8d898;
+  --s:        #c47a3a;
+  --s-dim:    #6a3a14;
+  --s-pale:   #e8b888;
+  --k:        #4a8aa8;
+  --k-dim:    #1e4a5e;
+  --k-pale:   #98cce0;
+  --text:     #ddd0b4;
+  --text-dim: #6a5a3e;
+  --text-mid: #a09070;
+  --border:   #201808;
+  --card-bg:  #0e0c08;
+  --card-bg2: #110f0900;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #090805;
+  color: var(--text);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════ GRAIN ═══════════════════════ */
+body::before {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:0.025;
+}
+
+/* ═══════════════════════ LAYOUT ═══════════════════════ */
+.layout { display: flex; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 40px 0 40px 20px;
+  border-right: 1px solid #1a1208;
+  flex-shrink: 0;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding-right: 16px;
+}
+
+.nav-group { margin-bottom: 20px; }
+.nav-group-title {
+  font-family: 'Cinzel', serif;
+  font-size: 8px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 0 16px 8px 0;
+  border-bottom: 1px solid #1e1408;
+  margin-bottom: 8px;
+}
+.nav-group-title.s-color { color: var(--s); }
+.nav-group-title.k-color { color: var(--k); }
+.nav-group-title.g-color { color: var(--gold); }
+
+.nav-link {
+  display: block;
+  font-size: 11px;
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 4px 16px 4px 8px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+.nav-link:hover { color: var(--text-mid); border-left-color: var(--gold-dim); }
+.nav-link.active { color: var(--gold); border-left-color: var(--gold); }
+.nav-link.s-link.active { color: var(--s); border-left-color: var(--s); }
+.nav-link.k-link.active { color: var(--k); border-left-color: var(--k); }
+
+/* ─── MAIN ─── */
+.main { flex: 1; padding: 0 48px 120px 56px; min-width: 0; }
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 24px 80px; }
+}
+
+/* ═══════════════════════ TYPOGRAPHY ═══════════════════════ */
+.page-header {
+  padding: 64px 0 56px;
+  border-bottom: 1px solid #1a1208;
+  margin-bottom: 56px;
+}
+.page-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.45em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.page-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.page-title em { color: var(--gold); font-style: italic; }
+.page-subtitle {
+  font-size: 15px;
+  color: var(--text-dim);
+  font-style: italic;
+  max-width: 560px;
+  line-height: 1.65;
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0 0;
+}
+.ornament-line { height: 1px; background: linear-gradient(90deg, var(--gold), transparent); flex: 1; max-width: 120px; opacity: 0.4; }
+.ornament-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); opacity: 0.5; }
+
+/* ─── CHAPTER DIVIDER ─── */
+.chapter {
+  margin: 64px 0 48px;
+  padding-top: 32px;
+  border-top: 1px solid #1a1208;
+}
+.chapter-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 8.5px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.chapter-eyebrow.s-color { color: var(--s); }
+.chapter-eyebrow.k-color { color: var(--k); }
+.chapter-eyebrow.g-color { color: var(--gold); }
+.chapter-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.chapter-title.s-color { color: var(--s-pale); }
+.chapter-title.k-color { color: var(--k-pale); }
+.chapter-title.g-color { color: var(--gold-pale); }
+.chapter-meta { font-size: 13px; color: var(--text-dim); font-style: italic; }
+
+/* ─── SECTION ─── */
+.section { margin: 36px 0; }
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-title::after { content:''; flex:1; height:1px; opacity:0.2; }
+.section-title.s-color { color: var(--s); }
+.section-title.s-color::after { background: var(--s); }
+.section-title.k-color { color: var(--k); }
+.section-title.k-color::after { background: var(--k); }
+.section-title.g-color { color: var(--gold); }
+.section-title.g-color::after { background: var(--gold); }
+
+/* ─── CARDS & BOXES ─── */
+.card {
+  background: #0d0b07;
+  border: 1px solid #201608;
+  border-radius: 10px;
+  padding: 22px 26px;
+  margin-bottom: 14px;
+  position: relative;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.card:hover { box-shadow: 0 4px 24px #00000040; }
+.card.s-card { border-left: 3px solid var(--s-dim); }
+.card.s-card:hover { border-color: var(--s-dim); border-left-color: var(--s); }
+.card.k-card { border-left: 3px solid var(--k-dim); }
+.card.k-card:hover { border-color: var(--k-dim); border-left-color: var(--k); }
+.card.g-card { border-left: 3px solid var(--gold-dim); }
+.card.g-card:hover { border-color: var(--gold-dim); border-left-color: var(--gold); }
+
+.card-title {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+.card-title.s-color { color: var(--s); }
+.card-title.k-color { color: var(--k); }
+.card-title.g-color { color: var(--gold); }
+
+.card p { font-size: 14.5px; color: #b8a888; line-height: 1.75; margin-bottom: 8px; }
+.card p:last-child { margin-bottom: 0; }
+.card p b, .card p strong { color: var(--text); font-weight: 600; }
+.card p em { color: var(--text-mid); font-style: italic; }
+
+/* ─── DEFLIST ─── */
+.deflist { list-style: none; }
+.deflist > li {
+  padding: 10px 0 10px 20px;
+  border-bottom: 1px solid #18140a;
+  position: relative;
+  font-size: 14.5px;
+  color: #a89870;
+  line-height: 1.7;
+}
+.deflist > li:last-child { border-bottom: none; }
+.deflist > li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  font-size: 12px;
+  opacity: 0.5;
+  top: 13px;
+}
+.deflist > li b { color: var(--text); }
+.deflist > li em { color: var(--text-mid); }
+
+/* ─── QUOTE ─── */
+.quote {
+  border-left: 2px solid var(--gold-dim);
+  padding: 14px 20px;
+  margin: 18px 0;
+  background: #0a0806;
+  border-radius: 0 8px 8px 0;
+}
+.quote.s-quote { border-left-color: var(--s-dim); }
+.quote.k-quote { border-left-color: var(--k-dim); }
+.quote-text {
+  font-style: italic;
+  font-size: 15.5px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+.quote-source { font-size: 11px; letter-spacing: 0.1em; color: var(--text-dim); }
+
+/* ─── GRID ─── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+@media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+/* ─── FLOW CHAIN ─── */
+.flow-chain { display: flex; flex-direction: column; gap: 0; }
+.flow-node {
+  background: #0d0b07;
+  border: 1px solid #201608;
+  border-radius: 10px;
+  padding: 18px 22px;
+  position: relative;
+  transition: border-color 0.2s, background 0.2s;
+}
+.flow-node.s-node { border-left: 3px solid var(--s-dim); }
+.flow-node.k-node { border-left: 3px solid var(--k-dim); }
+.flow-node:hover { background: #110e09; }
+.flow-node.s-node:hover { border-left-color: var(--s); }
+.flow-node.k-node:hover { border-left-color: var(--k); }
+.flow-arrow {
+  text-align: center;
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 1;
+}
+.flow-arrow.s-arr { color: var(--s); opacity: 0.5; }
+.flow-arrow.k-arr { color: var(--k); opacity: 0.5; }
+.flow-num {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  margin-bottom: 6px;
+}
+.flow-num.s-color { color: var(--s); }
+.flow-num.k-color { color: var(--k); }
+.flow-body { font-size: 14px; color: #a89870; line-height: 1.7; }
+.flow-body b { color: var(--text); }
+.flow-body em { color: var(--text-mid); }
+
+/* ─── TAG PILLS ─── */
+.pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
+.pill {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid;
+  transition: all 0.2s;
+  cursor: default;
+  line-height: 1.4;
+}
+.pill:hover { transform: scale(1.04); }
+.s-pill { border-color: #6a3a1460; color: var(--s-pale); background: #6a3a1415; }
+.s-pill:hover { background: #6a3a1430; border-color: var(--s); }
+.k-pill { border-color: #1e4a5e60; color: var(--k-pale); background: #1e4a5e15; }
+.k-pill:hover { background: #1e4a5e30; border-color: var(--k); }
+.g-pill { border-color: #6a582060; color: var(--gold-pale); background: #6a582015; }
+.g-pill:hover { background: #6a582030; border-color: var(--gold); }
+
+/* ─── CALLOUT ─── */
+.callout {
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.callout b { display: block; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 6px; }
+.callout.s-callout { border-color: var(--s-dim); background: #1a0c0620; color: #b88860; }
+.callout.s-callout b { color: var(--s); }
+.callout.k-callout { border-color: var(--k-dim); background: #06141a20; color: #7ab0c8; }
+.callout.k-callout b { color: var(--k); }
+.callout.g-callout { border-color: var(--gold-dim); background: #1a140620; color: #c8a860; }
+.callout.g-callout b { color: var(--gold); }
+.callout.warn-callout { border-color: #4a401e; background: #1a140620; color: #9a9070; }
+.callout.warn-callout b { color: #a09060; }
+
+/* ─── COMPARISON TABLE ─── */
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+.cmp-table th {
+  font-family: 'Cinzel', serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #201808;
+}
+.cmp-table th.s-th { color: var(--s); }
+.cmp-table th.k-th { color: var(--k); }
+.cmp-table th.axis-th { color: var(--gold-dim); text-align: center; }
+.cmp-table td {
+  padding: 11px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid #14100a;
+  line-height: 1.6;
+}
+.cmp-table td.s-td { color: #b08060; }
+.cmp-table td.k-td { color: #70a8c0; }
+.cmp-table td.axis-td {
+  color: var(--gold-dim);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-left: 1px solid #1e1408;
+  border-right: 1px solid #1e1408;
+  background: #0a0806;
+}
+.cmp-table tr:last-child td { border-bottom: none; }
+.cmp-table b { color: var(--text); }
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+
+/* ─── PROGRESS INDICATOR ─── */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--s), var(--gold), var(--k));
+  z-index: 100;
+  transition: width 0.1s;
+}
+
+/* ─── RULER NUMBERS ─── */
+.big-num {
+  font-family: 'Cinzel', serif;
+  font-size: 80px;
+  font-weight: 600;
+  position: absolute;
+  right: 24px;
+  top: 8px;
+  opacity: 0.03;
+  line-height: 1;
+  pointer-events: none;
+  color: var(--text);
+}
+
+/* ─── HORIZONTAL RULE ─── */
+.hr { height: 1px; background: linear-gradient(90deg, transparent, #2a1e0a, transparent); margin: 32px 0; }
+</style>
+</head>
+<body>
+<div id="progress-bar" style="width:0%"></div>
+
+<div class="layout">
+<!-- ══════════ SIDEBAR ══════════ -->
+<nav class="sidebar">
+  <div class="nav-logo">Schema Filosofico</div>
+  <div class="nav-group">
+    <div class="nav-group-title g-color">Introduzione</div>
+    <a href="#contesto" class="nav-link">Contesto storico</a>
+    <a href="#comune" class="nav-link">Temi comuni</a>
+    <a href="#hegel" class="nav-link">Polemica con Hegel</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title s-color">Schopenhauer</div>
+    <a href="#s-vita" class="nav-link s-link">Vita e formazione</a>
+    <a href="#s-rif" class="nav-link s-link">Riferimenti culturali</a>
+    <a href="#s-gnos" class="nav-link s-link">Via della scienza</a>
+    <a href="#s-velo" class="nav-link s-link">Velo di Maya</a>
+    <a href="#s-prs" class="nav-link s-link">Principio di ragion suff.</a>
+    <a href="#s-corpo" class="nav-link s-link">Via della filosofia</a>
+    <a href="#s-vol" class="nav-link s-link">La Volontà di vivere</a>
+    <a href="#s-idee" class="nav-link s-link">Le Idee</a>
+    <a href="#s-pess" class="nav-link s-link">Pessimismo</a>
+    <a href="#s-pend" class="nav-link s-link">Dolore, noia, pendolo</a>
+    <a href="#s-amore" class="nav-link s-link">Amore e sessualità</a>
+    <a href="#s-lib" class="nav-link s-link">Vie di liberazione</a>
+    <a href="#s-arte" class="nav-link s-link">Arte</a>
+    <a href="#s-morale" class="nav-link s-link">Morale e compassione</a>
+    <a href="#s-ascesi" class="nav-link s-link">Ascesi e nirvana</a>
+    <a href="#s-critiche" class="nav-link s-link">Critiche al sistema</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title k-color">Kierkegaard</div>
+    <a href="#k-vita" class="nav-link k-link">Vita e contesto</a>
+    <a href="#k-socrate" class="nav-link k-link">Eredità socratica</a>
+    <a href="#k-hegel" class="nav-link k-link">Critica a Hegel</a>
+    <a href="#k-pseudo" class="nav-link k-link">Pseudonimi</a>
+    <a href="#k-poss" class="nav-link k-link">La possibilità</a>
+    <a href="#k-estetico" class="nav-link k-link">Stadio estetico</a>
+    <a href="#k-dg" class="nav-link k-link">Don Giovanni e Johannes</a>
+    <a href="#k-etico" class="nav-link k-link">Stadio etico</a>
+    <a href="#k-rel" class="nav-link k-link">Stadio religioso</a>
+    <a href="#k-abramo" class="nav-link k-link">Abramo e la fede</a>
+    <a href="#k-angoscia" class="nav-link k-link">Il concetto dell'angoscia</a>
+    <a href="#k-disp" class="nav-link k-link">La malattia mortale</a>
+    <a href="#k-paradosso" class="nav-link k-link">Fede come paradosso</a>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title g-color">Confronto</div>
+    <a href="#confronto" class="nav-link">Tabella sinottica</a>
+    <a href="#eredita" class="nav-link">Eredità filosofica</a>
+  </div>
+</nav>
+
+<!-- ══════════ MAIN ══════════ -->
+<main class="main">
+
+<!-- PAGE HEADER -->
+<div class="page-header reveal">
+  <div class="page-eyebrow">Filosofia dell'Ottocento — Schema Completo</div>
+  <h1 class="page-title">Schopenhauer <em>&</em> Kierkegaard</h1>
+  <p class="page-subtitle">Ogni concetto spiegato nel dettaglio: dalla gnoseologia al pessimismo cosmico, dagli stadi dell'esistenza al paradosso della fede.</p>
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <div class="ornament-dot"></div>
+    <div class="ornament-line" style="background:linear-gradient(90deg, transparent, var(--gold))"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ CONTESTO ══════════════════════════════════ -->
+<div id="contesto" class="chapter reveal">
+  <div class="chapter-eyebrow g-color">I — Introduzione</div>
+  <h2 class="chapter-title g-color">Contesto storico-filosofico</h2>
+  <div class="chapter-meta">Prima metà dell'Ottocento · La crisi dell'ottimismo illuminista e idealistico</div>
+</div>
+
+<div class="section reveal">
+  <div class="section-title g-color">La contraddizione del primo '800</div>
+  <div class="card g-card">
+    <p>Il primo Ottocento è un'epoca profondamente contraddittoria. Da un lato si diffonde la <b>Rivoluzione Industriale</b>, che porta con sé una visione ottimistica del progresso tecnico e scientifico, alimentata da Idealismo, Marxismo e Positivismo — tutte filosofie accomunate dalla fiducia nella ragione, nel progresso e in un sapere capace di spiegare ogni aspetto della storia e della società.</p>
+    <p>Dall'altro lato, i cambiamenti prodotti dall'industrializzazione generano <b>meccanizzazione del lavoro, massificazione sociale e spersonalizzazione</b>: l'individuo si sente inutile e smarrito. Da questo disagio nasce la necessità di un recupero del singolo, della dimensione esistenziale. Le filosofie di Schopenhauer e Kierkegaard hanno perciò una forte connotazione etica, morale, spirituale.</p>
+    <p>Questa nuova realtà sociale viene descritta anche nella letteratura dell'800: <em>Charles Dickens</em> in Inghilterra, i <em>Fratelli Goncourt</em> e <em>Émile Zola</em> in Francia, <em>Victor Hugo</em>.</p>
+  </div>
+</div>
+
+<div id="comune" class="section reveal">
+  <div class="section-title g-color">Temi comuni ai due pensatori</div>
+  <div class="grid-2">
+    <div class="card g-card">
+      <div class="card-title g-color">Condizione umana</div>
+      <p>Entrambi riflettono sulla <b>condizione umana</b> come luogo di sofferenza: dolore e noia per Schopenhauer; angoscia e disperazione per Kierkegaard. Il singolo individuo viene descritto nella sua fragilità e drammaticità.</p>
+    </div>
+    <div class="card g-card">
+      <div class="card-title g-color">Nuova figura del soggetto</div>
+      <p>Il soggetto non è più un <b>ente astratto</b> (come nell'Illuminismo) ma un soggetto concreto e incarnato che scopre dimensioni inquietanti e conflittuali in sé stesso, irriducibili alla ragione.</p>
+    </div>
+    <div class="card g-card">
+      <div class="card-title g-color">Ruolo della filosofia</div>
+      <p>La filosofia non è più ricerca di fondamenti assoluti e sistema onnicomprensivo: diventa <b>analisi della finitezza</b> della condizione umana. La ragione non viene eliminata, ma si mette in discussione la sua assolutizzazione.</p>
+    </div>
+    <div class="card g-card">
+      <div class="card-title g-color">Temi anticipati nel '900</div>
+      <p>Analizzano corporeità, affettività, desiderio: tematiche riprese nel Novecento da esistenzialismo, fenomenologia, psicoanalisi.</p>
+    </div>
+  </div>
+</div>
+
+<div id="hegel" class="section reveal">
+  <div class="section-title g-color">La polemica comune contro Hegel</div>
+  <div class="card g-card">
+    <p>Entrambi giudicano la filosofia hegeliana come <b>astratta, falsa e sterile</b> — una «mistificazione consolatoria della vera essenza della vita». Hegel è visto come un <em>accademico mercenario</em> che ha elaborato una filosofia ingannatrice per convincere gli uomini che la realtà è razionale e che ogni evento, anche il più drammatico, ha giustificazione nel dispiegarsi dello Spirito.</p>
+    <p>Schopenhauer arriva a definirlo «un goffo e disgustoso ciarlatano che ha rovinato i cervelli di una generazione di giovani», «un sicario della verità», «un ciarlatano pensante e stucchevole». Mette i propri corsi alla stessa ora di Hegel per sfidarlo — e perde: gli studenti vanno da Hegel.</p>
+  </div>
+  <div class="callout warn-callout reveal">
+    <b>Perché l'ottimismo è un'ingiustizia morale</b>
+    Per Schopenhauer l'ottimismo di chi vede solo il bene nella realtà non è solo un errore teorico ma anche un'<em>ingiustizia morale</em>: chi è infelice viene persuaso del contrario, viene ingannato circa la vera natura della vita. Lo stesso atteggiamento si trova in Leopardi, nello stesso periodo.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ SCHOPENHAUER ══════════════════════════════════ -->
+<div class="chapter reveal" style="margin-top:80px;">
+  <div style="width:40px;height:3px;background:var(--s);margin-bottom:20px;border-radius:2px;"></div>
+  <div class="chapter-eyebrow s-color">II — Schopenhauer</div>
+  <h2 class="chapter-title s-color">Arthur Schopenhauer</h2>
+  <div class="chapter-meta">1788–1860 · Il pensatore del dolore cosmico e della volontà irrazionale</div>
+</div>
+
+<div id="s-vita" class="section reveal">
+  <div class="section-title s-color">Vita e formazione</div>
+  <div class="card s-card">
+    <p>Nasce nel <b>1788 a Danzica</b> (oggi in Polonia, allora parte della Prussia occidentale) da una famiglia borghese di ricchi commercianti. A 10 anni visita la Francia con il padre; tra il 1797 e il 1799 vive a Le Havre, importante città mercantile del Nord. Tra il 1803 e il 1804 compie un lungo tour europeo (Olanda, Inghilterra, Svizzera, Austria, Germania).</p>
+    <p>Questa formazione itinerante non lo orienta verso il commercio paterno, ma accentua la sua tendenza all'introspezione e al pessimismo. Le sue meditazioni giovanili — dominate dal tema della morte, del mistero dell'eternità, dello smarrimento di fronte alla potenza della natura — sono paragonabili a quelle dello <em>Zibaldone</em> di Leopardi.</p>
+    <p>Nel 1805 il padre si suicida; Schopenhauer si allontana definitivamente dal mondo borghese. Grazie alla madre, scrittrice di romanzi sentimentali, può dedicarsi agli studi classici, alla filosofia e all'arte greca a Berlino. Qui inizia a studiare filosofia, attratto da Fichte — ma ne rimane deluso: nasce la sua opposizione all'ottimismo idealistico.</p>
+  </div>
+  <div class="card s-card reveal">
+    <div class="card-title s-color">Cronologia delle opere</div>
+    <ul class="deflist">
+      <li><b>1813</b> — Tesi di laurea: <em>La quadruplice radice del principio di ragion sufficiente</em> (premessa necessaria del suo sistema)</li>
+      <li><b>1816</b> — <em>Sulla vista e i colori</em>: difende le dottrine scientifiche di Goethe</li>
+      <li><b>1818</b> — <em>Il mondo come volontà e rappresentazione</em>: opera principale; inizialmente mandato al macero per mancanza di successo</li>
+      <li><b>1820</b> — Ottiene la libera docenza a Berlino; affronta e perde il duello accademico con Hegel</li>
+      <li><b>1836</b> — <em>Sulla volontà nella natura</em></li>
+      <li><b>1841</b> — <em>I due problemi fondamentali dell'etica</em></li>
+      <li><b>1851</b> — <em>Parerga e Paralipomena</em>: saggi divulgativi (tra cui <em>Aforisma sulla saggezza della vita</em>) che finalmente gli danno fama</li>
+      <li><b>1860</b> — Muore a Francoforte sul Meno</li>
+    </ul>
+    <div class="callout s-callout" style="margin-top:14px">
+      <b>Il paradosso della fortuna tardiva</b>
+      Aspetta 20 anni per pubblicare la seconda edizione del <em>Mondo</em>. Il suo pessimismo e il carattere antidealistico del suo pensiero erano inaccettabili nell'atmosfera culturale dominante. Ma proprio questi aspetti lo rendono celebre dopo il 1848, quando l'Europa viene colpita da un'ondata di pessimismo post-rivoluzionario.
+    </div>
+  </div>
+</div>
+
+<div id="s-rif" class="section reveal">
+  <div class="section-title s-color">Riferimenti culturali</div>
+  <div class="flow-chain">
+    <div class="flow-node s-node reveal">
+      <div class="flow-num s-color">Platone</div>
+      <div class="flow-body">Apprezza il desiderio platonico di <b>evadere dalla prigione del mondo sensibile</b> per sollevarsi al mondo delle Idee. Riprenderà il concetto di Idea come modello archetipico, rielaborandolo in chiave pessimistica.</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node reveal">
+      <div class="flow-num s-color">Kant</div>
+      <div class="flow-body">Apprezza la sua <b>critica al realismo</b> e la distinzione fenomeno/noumeno. Apprezza anche la tesi che nell'uomo vi sia una forte aspirazione alla metafisica — andare oltre il mondo fenomenico per attingere la cosa in sé. Tuttavia lo supera radicalmente: Kant si era «arreso troppo presto».</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node reveal">
+      <div class="flow-num s-color">Romanticismo</div>
+      <div class="flow-body">Riprende l'<b>irrazionalismo</b>, l'importanza attribuita ad arte e musica, il tema dell'infinito. Ma mentre il Romanticismo ha una tendenza globalmente ottimistica, lui la rovescia in una visione totalmente pessimistica.</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node reveal">
+      <div class="flow-num s-color">Idealismo (influenza indiretta e critica)</div>
+      <div class="flow-body">La chiama con disprezzo <b>«filosofia delle università»</b>: struttura pubblica al servizio del governo, non della verità. Il filosofo accademico è un impiegato della cultura. A Fichte e Schelling riconosce un certo ingegno (mal impiegato); Hegel viene descritto come «un ciarlatano pensante e stucchevole», «un sicario della verità».</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node reveal">
+      <div class="flow-num s-color">Sapienza orientale: Upanishad e Buddismo</div>
+      <div class="flow-body">Qui trova: <b>la consapevolezza del carattere effimero dell'esistenza</b> (le cose appaiono e scompaiono rapidamente, la realtà è un perenne fluire) + la via di liberazione che questi testi suggeriscono al saggio. Usa questa tradizione anche per marcare il distacco da Hegel, che aveva escluso le culture orientali dalla «vera filosofia».</div>
+    </div>
+  </div>
+  <div class="callout warn-callout reveal" style="margin-top:14px">
+    <b>Dibattito critico sull'influenza orientale</b>
+    <em>Interpretazione tradizionale:</em> il suo pensiero si è sviluppato dopo l'incontro con le filosofie orientali. <em>Icilio Vecchiotti (e altri):</em> la sua filosofia si è sviluppata prima e indipendentemente dall'incontro con l'Oriente. Si può parlare di «sintonia e accordo riscontrato successivamente», non di vera influenza. Tre certezze rimangono: è il primo filosofo occidentale a recuperare l'Estremo Oriente; ne ha preso un repertorio di immagini suggestive; ne è stato un profeta del successo in Occidente.
+  </div>
+</div>
+
+<div id="s-gnos" class="section reveal">
+  <div class="section-title s-color">Via della Scienza — Gnoseologia</div>
+  <div class="card s-card">
+    <div class="card-title s-color">Il punto di partenza: il più grande merito di Kant</div>
+    <p>Il più grande merito di Kant è la distinzione tra <b>fenomeno e noumeno</b>: ha compreso che la nostra esperienza del mondo è possibile solo attraverso strutture <em>a priori</em> che «informano» (danno forma) il materiale grezzo dei sensi. Di conseguenza, ogni nostra conoscenza del mondo non è mai una conoscenza del mondo «in sé stesso», ma una sua <em>rappresentazione</em> — il mondo filtrato dalle forme pure della sensibilità e dell'intelletto. La conoscenza della cosa in sé ci è preclusa.</p>
+    <p>La filosofia di Schopenhauer può essere vista come uno <b>sviluppo ma anche un tradimento</b> di Kant, perché parte dalla stessa distinzione ma ne cambia radicalmente il significato.</p>
+  </div>
+</div>
+
+<div id="s-velo" class="section reveal">
+  <div class="section-title s-color">Il velo di Maya e la differenza da Kant</div>
+  <div class="grid-2">
+    <div class="card s-card">
+      <div class="card-title s-color">In Kant</div>
+      <p>Il <b>fenomeno</b> è l'unica realtà accessibile alla mente umana: oggettiva, fondata sulle categorie a priori della soggettività (che danno garanzia di universalità e necessità). Il noumeno è un concetto-limite che ricorda all'uomo i limiti della conoscenza. Il fenomeno esiste <em>fuori</em> dalla coscienza.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">In Schopenhauer</div>
+      <p>Il <b>fenomeno</b> è la rappresentazione stessa: esiste <em>dentro</em> la coscienza. È parvenza, illusione, sogno — ciò che la sapienza indiana chiama «<b>velo di Maya</b>». Il noumeno è la realtà che si nasconde dietro l'ingannevole trama del fenomeno, che il filosofo ha il compito di s-coprire, s-velare.</p>
+    </div>
+  </div>
+  <div class="quote s-quote reveal">
+    <div class="quote-text">«Il mondo è una mia rappresentazione» — questa verità è simile agli assiomi di Euclide: certa, evidente, che non necessita dimostrazione; riguarda tutti gli esseri viventi anche se solo l'uomo ne ha piena coscienza.</div>
+    <div class="quote-source">Schopenhauer, Il mondo come volontà e rappresentazione</div>
+  </div>
+  <div class="card s-card reveal">
+    <p>Dire che <em>il mondo è una mia rappresentazione</em> significa avere la consapevolezza di non poter sapere come le cose sono in sé stesse, ma solo come si presentano nella mia esperienza. <b>Soggetto e oggetto sono correlati</b>: il mondo esiste solo nel rapporto tra i due. Né il soggetto può prevalere sull'oggetto, né viceversa — entrambi sono elementi imprescindibili della rappresentazione.</p>
+    <p>Da qui derivano le critiche: il <b>realismo</b> sbaglia a far dipendere il soggetto dall'oggetto (parte da una realtà materiale esterna che condiziona la soggettività); l'<b>idealismo</b> sbaglia a fare il contrario (risolve l'oggetto nel soggetto). Per Schopenhauer né l'uno né l'altro può precedere l'altro.</p>
+  </div>
+  <div class="callout s-callout reveal">
+    <b>La vita è un sogno — le autorità citate</b>
+    Schopenhauer cita una lunga tradizione per confermare la metafora del sogno: la filosofia dei Veda (l'esistenza comune come illusione ottica); Platone (gli uomini vivono in un sogno); Shakespeare («siamo della stessa materia di cui sono fatti i sogni, e la nostra breve vita è chiusa in un sonno»); Calderón de la Barca con il dramma <em>La vida es sueño</em> («la vita e i sogni sono pagine dello stesso libro»). Però, al di là del sogno, c'è la realtà vera: e il filosofo nell'uomo non può fare a meno di interrogarsi su di essa.
+  </div>
+  <div class="card s-card reveal">
+    <div class="card-title s-color">L'uomo come «animale metafisico»</div>
+    <p>A differenza degli animali, che danno per scontata la propria esistenza, l'uomo si <b>stupisce di esistere</b> e si interroga sull'essenza della vita. Questo stupore avviene per due motivi:</p>
+    <ul class="deflist">
+      <li>La meraviglia filosofica è proporzionale all'<b>intelligenza</b>: quanto più bassa è l'intelligenza, tanto più si è vicini alla condizione animale e si dà per scontata l'esistenza.</li>
+      <li>Abbiamo <b>conoscenza della morte</b> e del dolore. Se vivessimo una vita eterna e senza dolore, non ci chiederemmo qual è l'essenza ultima della vita.</li>
+    </ul>
+  </div>
+</div>
+
+<div id="s-prs" class="section reveal">
+  <div class="section-title s-color">La quadruplice radice del principio di ragion sufficiente</div>
+  <div class="card s-card">
+    <p>Nella tesi di laurea del 1813 (presentata come premessa necessaria del suo sistema) Schopenhauer esamina il <b>principio di ragion sufficiente</b> — il principio con cui gli uomini organizzano il mondo fenomenico collegando gli eventi tramite un nesso causa-effetto.</p>
+    <p>Kant aveva ridotto il principio a <em>principio di causalità</em> epistemologico (come il soggetto conosce la realtà). Schopenhauer accoglie questo punto di vista ma dimostra che la causalità assume forme diverse a seconda dell'ambito in cui opera. Mentre Kant riconosceva 12 categorie, lui le riduce tutte alla <b>causalità</b>.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card s-card">
+      <div class="card-title s-color">① Necessità fisica</div>
+      <p><em>Principio del divenire.</em> Regola i <b>rapporti causali tra gli oggetti fisici</b>: spiega la connessione tra causa ed effetto nel mondo naturale.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">② Necessità logica</div>
+      <p><em>Principio del conoscere.</em> Riguarda il <b>rapporto logico tra premesse e conseguenze</b>: si manifesta come necessità logica nel ragionamento.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">③ Necessità matematica</div>
+      <p><em>Principio dell'essere.</em> Ordina le <b>connessioni spazio-temporali</b>. Poiché spazio e tempo sono le forme a priori dell'aritmetica e della geometria (Kant), il principio regola i rapporti tra enti geometrici e matematici.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">④ Necessità morale</div>
+      <p><em>Principio dell'agire.</em> Stabilisce la <b>connessione causale tra le azioni e i motivi</b> per cui vengono compiute: i comportamenti umani hanno sempre una ragione motivazionale.</p>
+    </div>
+  </div>
+  <div class="callout s-callout reveal">
+    <b>Conseguenza: il determinismo fenomenico</b>
+    Il mondo fenomenico appare dominato da un <em>rigido determinismo</em>: è un reticolo di rapporti causali coltivato in relazione a un soggetto conoscente. Qualsiasi azione causale libera ne è esclusa. Il mondo fenomenico coincide con il dominio della scienza — ma è illusorio e ingannevole; deve essere superato per attingere la vera essenza della realtà.
+  </div>
+</div>
+
+<div id="s-corpo" class="section reveal">
+  <div class="section-title s-color">Via della Filosofia — Il corpo come porta al noumeno</div>
+  <div class="card s-card">
+    <p>Per allontanarsi da Kant — che aveva concluso che la cosa in sé è inconoscibile — Schopenhauer afferma che esiste una <b>via di accesso al noumeno</b>: l'esperienza corporea vissuta dall'interno attraverso l'autocoscienza.</p>
+    <p>Il corpo ha uno statuto <em>speciale</em>: è al tempo stesso fenomeno tra i fenomeni e via di accesso al noumeno.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card s-card">
+      <div class="card-title s-color">Il corpo come fenomeno</div>
+      <p>Il corpo viene <b>visto dall'esterno</b> come un oggetto tra gli altri oggetti — concepito e rappresentato tramite le forme pure della conoscenza (spazio, tempo, causalità). Se l'uomo fosse solo «una testa alata senza corpo», tutto sarebbe confinato nell'orizzonte fenomenico.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">Il corpo come autocoscienza</div>
+      <p>Se non lo guardo come oggetto ma <b>dall'interno</b>, tramite la concentrazione interiore, scopro che è un insieme di bisogni, esigenze e tensioni — il mio corpo è <em>volontà</em>. Attraverso l'autocoscienza divento consapevole della simultaneità tra certi movimenti e certi atti della mia volontà.</p>
+    </div>
+  </div>
+  <div class="callout s-callout reveal">
+    <b>Simultaneità, non causalità</b>
+    L'atto di volontà e il movimento del corpo <em>non</em> sono in rapporto causa-effetto: sono <b>simultanei</b>. Es: «voglio alzare il braccio» non causa l'alzarsi del braccio — i due avvengono contemporaneamente. I movimenti del corpo sono «lo specchio», la manifestazione visibile di una forza invisibile che è la volontà. Importante distinguere le decisioni riguardanti il futuro («ora alzerò il braccio» = riflessione su ciò che avverrà) dagli atti volontari veri e propri (che si identificano immediatamente con i movimenti del corpo).
+  </div>
+</div>
+
+<div id="s-vol" class="section reveal">
+  <div class="section-title s-color">La volontà di vivere — caratteristiche e cosmologia</div>
+  <div class="card s-card">
+    <p>Dal corpo, tramite il <b>principio di analogia</b>, Schopenhauer giunge ad affermare che la volontà di vivere — che è fondamento del nostro essere — è anche la radice profonda di ogni realtà fenomenica, l'essenza profonda di tutto l'universo. Quando vivo il mio corpo tramite autocoscienza (sottraendolo allo spazio e al tempo), mi privo degli strumenti che «individuano» le cose: perdo i limiti dell'individualità, e l'essenza che riscontro non appartiene solo al mio corpo ma a tutta la realtà.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card s-card">
+      <div class="card-title s-color">Plurale vs singolare</div>
+      <p>È corretto parlare di <b>fenomeni al plurale</b> (spazio e tempo li distinguono e moltiplicano) ma di <b>noumeno al singolare</b>: in quest'ambito non operano spazio né tempo, quindi non si applica il principio di individuazione. Una volta individuata la volontà come essenza noumenica del mio corpo, essa deve essere l'essenza profonda di tutta la realtà.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">La volontà nel cosmo</div>
+      <p>La volontà di vivere si esprime: nella <b>forza di gravità</b>; nella <b>calamita</b> e nell'ago della bussola che punta a Nord; nella <b>forza che fa crescere la pianta</b>; nella <b>forza che forma il cristallo</b>; nell'<b>istinto di sopravvivenza e sessuale</b> negli animali. Pervade ogni essere della natura con gradi di consapevolezza diversi: dalla materia inorganica (inconscia) all'uomo (pienamente consapevole).</p>
+    </div>
+  </div>
+  <div class="section-title s-color" style="margin-top:24px">Le 5 caratteristiche della volontà</div>
+  <div class="flow-chain reveal">
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">① Inconscia</div>
+      <div class="flow-body">Non corrisponde a nessuno slancio consapevole. La consapevolezza e l'intelletto sono solo una delle possibili manifestazioni secondarie. Il termine «volontà» non va inteso come «volontà cosciente» ma come <b>energia, impulso</b>: per questo viene attribuita anche ai vegetali.</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">② Unica</div>
+      <div class="flow-body">Esistendo al di fuori dello spazio e del tempo — che hanno la prerogativa di dividere e moltiplicare gli enti — si sottrae al principio di individuazione. <em>«La volontà non è qui più di quanto non sia là»</em> (sottrazione allo spazio); <em>«non è oggi più di quanto fosse ieri»</em> (sottrazione al tempo).</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">③ Eterna</div>
+      <div class="flow-body">Al di fuori del tempo: non ha inizio né fine.</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">④ Incausata e senza scopo</div>
+      <div class="flow-body">Si sottrae alla categoria della causalità. È una <b>forza libera e cieca</b>, energia incausata e senza scopo. Possiamo cercare le cause delle manifestazioni della volontà, ma non della volontà stessa.</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">⑤ Irrazionale</div>
+      <div class="flow-body">Si sottrae al principio di ragion sufficiente e non può essere compresa dalla ragione. È il <b>principio opposto e simmetrico</b> all'Assoluto di Hegel, che si identificava con la Ragione. «God» è impossibile: l'unico Assoluto è la volontà stessa.</div>
+    </div>
+  </div>
+  <div class="card s-card reveal" style="margin-top:16px">
+    <div class="card-title s-color">L'IO secondo Schopenhauer</div>
+    <p>L'IO non è la coscienza astratta della metafisica tradizionale, né il soggetto trascendentale di Kant, né la ragione degli idealisti. È <b>coincidenza di coscienza, volontà e corpo</b>: l'insieme di tutte le componenti umane viste nella loro unità inseparabile. Alcuni critici hanno accusato questa visione di fondere corpo e coscienza senza adeguata mediazione; altri l'hanno apprezzata come rivalutazione dell'individuo nella sua interezza.</p>
+  </div>
+</div>
+
+<div id="s-idee" class="section reveal">
+  <div class="section-title s-color">Le Idee come stadi di oggettivazione</div>
+  <div class="card s-card">
+    <p>Il problema: se la volontà è unica, come si concilia con la molteplicità dei fenomeni? La risposta sono le <b>Idee</b> — termine ripreso dal Platonismo — intese come archetipi o modelli di tutte le forme concrete che la volontà può assumere. La differenziazione della volontà in molteplicità avviene attraverso di esse.</p>
+    <p>L'oggettivazione avviene in <b>due fasi</b>: 1) la volontà si oggettiva nelle Idee; 2) le Idee si moltiplicano nei vari individui del mondo attraverso il prisma dello spazio e del tempo.</p>
+    <p>Come le Idee platoniche sono entità al di fuori di spazio e tempo (eterne, immutabili). Ma a differenza di Platone, Schopenhauer non le considera entità metafisiche separate: sono <em>espressioni diverse di un'unica essenza</em>, la Volontà. Le Idee sono disposte <b>gerarchicamente</b>:</p>
+  </div>
+  <div class="pills reveal" style="margin-top:4px">
+    <div class="pill s-pill">Natura inorganica (grado più basso)</div>
+    <div class="pill s-pill">Natura vegetale</div>
+    <div class="pill s-pill">Natura animale</div>
+    <div class="pill s-pill">Uomo (grado più alto)</div>
+  </div>
+</div>
+
+<div id="s-pess" class="section reveal">
+  <div class="section-title s-color">Pessimismo — Il dolore come essenza della vita</div>
+  <div class="card s-card">
+    <p>Affermare che l'essere è manifestazione di una volontà infinita equivale a dire che <b>la vita è dolore per essenza</b>. Volere significa desiderare qualcosa che non si ha — trovarsi in uno stato di tensione per una mancanza: il desiderio, per definizione, è assenza. Nell'uomo la volontà è più cosciente che negli altri esseri, dunque l'uomo desidera di più ed è il più bisognoso tra gli esseri: destinato a non trovare mai un appagamento definitivo.</p>
+  </div>
+  <div class="card s-card reveal">
+    <div class="card-title s-color">Il piacere come cessazione di dolore</div>
+    <p>La soddisfazione di un desiderio non genera piacere positivo: genera solo la <b>cessazione del dolore</b>. Quello che gli uomini chiamano godimento (fisico) o gioia (psicologico) è solo l'attenuarsi di una mancanza — e subito se ne ripresenta un'altra. Il piacere «è come l'elemosina che facciamo a un mendicante, che potrà acquistare da mangiare per quel giorno ma il giorno dopo ricomincerà il suo tormento».</p>
+    <p>Il dolore è dato primario e permanente; il piacere è solo una funzione derivata. <b>«Non v'è rosa senza spine, ma vi sono parecchie spine senza rose»</b> (Parerga e Paralipomena).</p>
+  </div>
+</div>
+
+<div id="s-pend" class="section reveal">
+  <div class="section-title s-color">Dolore, noia e il pendolo</div>
+  <div class="card s-card">
+    <p>Accanto al dolore (dato primario) e al piacere (cessazione del dolore, fugace), Schopenhauer individua una terza condizione fondamentale: la <b>noia</b>. Essa sorge quando viene meno l'aculeo del desiderio — dall'assenza di un fine a cui tendere — e permane fino a quando non subentra un nuovo bisogno, e l'uomo ricade nel dolore.</p>
+    <p>La vita è come un <b>pendolo che oscilla tra dolore e noia</b>, passando attraverso l'intervallo fugace e illusorio della gioia. «Nessuno si è mai veramente felice nel presente a meno che non fosse ubriaco».</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card s-card">
+      <div class="card-title s-color">La metafora dell'orologio a molla</div>
+      <p>Gli uomini sono paragonati ad orologi con molla: la <b>volontà di vivere li carica</b>, ma in questo modo sono automi nelle sue mani, che procedono del tutto inconsapevolmente, senza sapere il perché. Ogni uomo e ogni donna sono strumenti della volontà, che attraverso la generazione persegue il proprio potenziamento — nuovi orologi caricati a molla.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">Tragedia e commedia</div>
+      <p>Guardando la vita di ogni singolo uomo nel suo <b>complesso</b>, è una tragedia; esaminandola nei <b>particolari</b>, è una commedia. La vita è una tragedia mascherata da farsa: la volontà di vivere destina gli uomini a un perenne tormento senza scopo, ma essi appaiono come piccoli e goffi personaggi di commedia — senza la dignità dei personaggi tragici. Devono sopportare la tragedia apparendo come burattini.</p>
+    </div>
+  </div>
+  <div class="callout s-callout reveal">
+    <b>Il dolore cosmico</b>
+    La sofferenza degli individui è in realtà una sofferenza universale: la volontà di vivere si manifesta in tutte le cose sotto forma di <em>Sehnsucht</em> (desiderio inappagato). Tutto soffre: il fiore che appassisce per mancanza d'acqua, l'animale ferito, il bambino che teme l'abbandono, l'anziano che rimpiange la vita che fugge. I più sensibili sono i <b>geni</b>, che per la loro elevata intelligenza soffrono ancora di più: «chi aumenta il sapere, moltiplica il dolore». La forma più radicale del pessimismo: il male non è solo nel mondo ma è nel principio da cui il mondo dipende — è l'essenza stessa del mondo.
+  </div>
+  <div class="card s-card reveal">
+    <div class="card-title s-color">L'esempio della formica australiana</div>
+    <p>L'esempio più emblematico della lotta crudele nel creato: quando si taglia una formica gigante australiana, le sue due parti continuano a lottare tra loro — la testa mordendo il corpo, il corpo pungendo la testa — finché non vengono trascinate via da altre formiche. È il simbolo della <b>volontà di vivere che si combatte e si divora da sola</b>, senza scopo.</p>
+  </div>
+</div>
+
+<div id="s-amore" class="section reveal">
+  <div class="section-title s-color">L'amore, la sessualità e il «genio della specie»</div>
+  <div class="card s-card">
+    <p>Tra gli stimoli più forti dell'esistenza, l'amore è in realtà uno strumento della volontà di vivere. Dietro le sue lusinghe e il suo incanto si nasconde il <b>«genio della specie»</b>: l'obiettivo della natura è l'accoppiamento e la riproduzione. Per questo l'atto sessuale è accompagnato da piacere — non per il beneficio dell'individuo, ma perché la specie si perpetua.</p>
+    <p>Quando l'individuo crede di realizzare al massimo il proprio piacere e la propria personalità, è in realtà <b>zimbello della natura</b>: procreando mette al mondo nuovi esseri che sono altra manifestazione della volontà di vivere (nuovi «orologi caricati a molla»).</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card s-card">
+      <div class="card-title s-color">La mantide religiosa</div>
+      <p>Il caso emblematico: la femmina <b>divora il maschio dopo la procreazione</b>. La natura non si preoccupa dell'individuo: una volta assolto il compito riproduttivo, non ha più valore. Analogamente, la donna perde bellezza e attrattiva dopo aver adempiuto alla procreazione.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">Anticipazione di Freud</div>
+      <p>La sua visione della sessualità anticipa quella di <b>Freud e della psicoanalisi</b>: la pulsione sessuale come forza primaria inconscia che determina comportamenti umani apparentemente liberi e consapevoli.</p>
+    </div>
+  </div>
+  <div class="quote s-quote reveal">
+    <div class="quote-text">«L'amore è responsabile del maggior delitto: la procreazione di altre creature destinate a soffrire — non sono altro che due infelicità che si scambiano e una terza infelicità che si prepara».</div>
+    <div class="quote-source">Schopenhauer</div>
+  </div>
+  <div class="callout s-callout reveal">
+    <b>Perché Schopenhauer condanna il suicidio</b>
+    La sua filosofia non è una filosofia del suicidio, che egli condanna per due ragioni: <b>1)</b> il suicida vuole la vita, ma è malcontento delle condizioni in cui si trova a viverla — è quindi un atto di forte <em>affermazione</em> della volontà di vivere, non di negazione; <b>2)</b> il suicidio non nega la volontà in sé stessa ma sopprime solo una sua manifestazione. Pur morendo in un singolo individuo, la volontà rinasce in mille altri — «come il sole che appena tramontato da un lato risorge dall'altro». La soluzione non può essere l'eliminazione di una o più vite, ma la liberazione della volontà stessa.
+  </div>
+</div>
+
+<div id="s-lib" class="section reveal">
+  <div class="section-title s-color">Le vie di liberazione dal dolore</div>
+  <div class="card s-card">
+    <p>Esistono individui eccezionali — geni dell'arte, mistici, santi, eremiti — che in tutti i tempi hanno intrapreso il cammino di liberazione dalla volontà di vivere. La liberazione è possibile quando la voluntas perviene alla coscienza di sé nei saggi e inizia una progressiva negazione di sé stessa, diventando <b>noluntas</b>.</p>
+  </div>
+</div>
+
+<div id="s-arte" class="section reveal">
+  <div class="section-title s-color">Prima via: l'Arte</div>
+  <div class="card s-card">
+    <div class="card-title s-color">Arte vs scienza</div>
+    <p>L'arte è una forma di conoscenza <b>superiore alla scienza</b>. La scienza indaga il mondo fenomenico per dominarlo e trar vantaggio dalla conoscenza: è imbrigliata nelle forme dello spazio, del tempo e della causalità, asservita ai bisogni della volontà. L'arte invece è conoscenza libera, <b>disinteressata</b>, e si rivolge alle Idee — la realtà autentica. Nella scienza si studia questo particolare fenomeno; nell'arte questo fenomeno diventa <em>il</em> fenomeno — l'essenza immutabile di quel tipo di realtà.</p>
+  </div>
+  <div class="card s-card reveal">
+    <div class="card-title s-color">La contemplazione estetica</div>
+    <p>Quando si osserva un quadro, si legge un libro, si ascolta musica — nell'esperienza estetica — l'uomo <b>dimentica sé stesso e il proprio dolore</b>: si sottrae alla catena degli eventi e dalla causalità. La contemplazione è disinteressata, fuori dal tempo, dallo spazio e dal principio di causalità. L'arte mira alla pura idealità, al noumeno, non all'aspetto fenomenico. Non prospettando nessun rapporto pratico con il mondo, permette di guardare la realtà nella sua dimensione ideale.</p>
+    <p>L'esperienza artistica è perciò un <b>«quietivo» della volontà</b>: nella contemplazione, la volontà non esercita la sua influenza — l'individuo viene sottratto alla catena infinita dei bisogni e dei desideri quotidiani. Ha una funzione <em>catartica</em> (come già in Aristotele per la tragedia): oggettiva il dolore, lo rende universale, e così libera da esso — permette di vederlo dall'esterno.</p>
+  </div>
+  <div class="card s-card reveal">
+    <div class="card-title s-color">La musica come «metafisica in suoni»</div>
+    <p>Tra tutte le arti, la <b>musica</b> ha uno statuto privilegiato. È indipendente dal mondo fenomenico: potrebbe sussistere anche se il mondo non ci fosse. Non esprime questo o quel dolore, questa o quella gioia particolare — ma il dolore, la gioia <em>in sé stessi</em>. È <b>espressione immediata della volontà</b> che precede le sue oggettivazioni visibili. Non esiste altra arte che allontani l'uomo dal mondo fenomenico e lo faccia raggiungere la verità delle cose come la musica: è definita «metafisica in suoni» perché permette di superare i limiti della conoscenza razionale e attingere in modo immediato la dimensione noumenica.</p>
+  </div>
+  <div class="callout warn-callout reveal">
+    <b>I limiti dell'arte</b>
+    L'arte è un <em>analgesico</em> temporaneo: come qualsiasi sedativo, agisce solo durante l'esperienza. Appena la contemplazione finisce e si torna alla quotidianità, ricominciano la lotta per la sopravvivenza e il dolore. La liberazione definitiva dalla volontà non avviene tramite l'arte.
+  </div>
+</div>
+
+<div id="s-morale" class="section reveal">
+  <div class="section-title s-color">Seconda via: Morale e compassione</div>
+  <div class="card s-card">
+    <p>La morale, come l'arte, consente all'uomo di oltrepassare le manifestazioni fenomeniche della volontà. Ma a differenza dell'esperienza estetica, non si limita a una contemplazione disinteressata e individuale: implica un <b>impegno pratico a favore del prossimo</b>. Nell'etica l'uomo supera il principio di individuazione e smette di considerare sé stesso come individuo contrapposto agli altri: fa convergere il proprio io con quello dei suoi simili, riconoscendo la sua volontà come espressione dell'unica volontà universale comune a tutti gli esseri.</p>
+  </div>
+  <div class="card s-card reveal">
+    <div class="card-title s-color">La compassione come fondamento dell'etica</div>
+    <p>La morale ha origine in un sentimento di <b>compassione</b>. Il termine latino <em>cum-patere</em> significa «sentire con» — non semplicemente «provare pena». La compassione ci permette di percepire le sofferenze altrui come se fossero le nostre, superando la distinzione tra soggetto e oggetto alla base della realtà fenomenica. Riconoscendo negli altri la stessa sofferenza, li riconosciamo non solo come nostra rappresentazione ma come volontà — come esseri simili a noi. I comportamenti morali nascono da questo riconoscimento.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card s-card">
+      <div class="card-title s-color">Virtù cardinale I — Giustizia</div>
+      <p>Ha carattere <b>negativo</b>: consiste nel non fare il male e nell'essere disposti a riconoscere negli altri ciò che siamo pronti a riconoscere a noi stessi. È il grado minimo dell'etica.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">Virtù cardinale II — Carità (Agape)</div>
+      <p>Ha carattere <b>positivo e attivo</b>: volontà di fare il bene al prossimo. È amore disinteressato, autentico, pietà. Ai suoi massimi livelli consiste nel far propria la sofferenza di tutti gli esseri, passati e presenti — nell'assumere su di sé il dolore cosmico. Esempi storici: Leonida alle Termopili; Socrate che sceglie la morte piuttosto che rinnegare il suo insegnamento; Giordano Bruno.</p>
+    </div>
+  </div>
+  <div class="card s-card reveal">
+    <div class="card-title s-color">Agape vs Eros</div>
+    <p>All'agape si contrappone l'<b>eros</b> — il sentimento che si manifesta nell'innamoramento e nell'impulso sessuale. Non è autentico: è un sentimento egoistico che ha come unico scopo l'accoppiamento e la sopravvivenza della specie. A differenza dell'agape, nell'eros si manifesta pienamente la volontà di vivere.</p>
+  </div>
+  <div class="callout warn-callout reveal">
+    <b>I limiti della morale</b>
+    <b>1.</b> Le virtù di giustizia e carità negano la volontà individuale, ma un grado più alto del processo di liberazione richiede la negazione della volontà di vivere in sé stessa — non solo di una manifestazione individuale. <b>2.</b> La morale, sebbene implichi una vittoria sull'egoismo, rimane all'interno della vita e presuppone un certo attaccamento a essa.
+  </div>
+</div>
+
+<div id="s-ascesi" class="section reveal">
+  <div class="section-title s-color">Terza via: Ascesi e nirvana (noluntas)</div>
+  <div class="card s-card">
+    <p>L'ascesi è l'esperienza attraverso cui l'individuo smette di volere la vita e il volere stesso: cerca di estirpare da sé stesso il proprio desiderio di esistere, volere e godere. Si realizza con l'esercizio della <b>noluntas</b> — la negazione radicale della volontà — attraverso: castità (la prima e fondamentale manifestazione della volontà è l'istinto della generazione), rinuncia ai piaceri, umiltà, digiuno, povertà, sacrificio, rassegnazione.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card s-card">
+      <div class="card-title s-color">Ascesi schopenhauriana vs Ascetismo cristiano</div>
+      <p>Apparentemente simili, ma profondamente diversi. Nell'ascetismo cristiano, l'ascesi ha come obiettivo l'<b>unione con Dio</b>. In Schopenhauer, la redenzione finale viene riconosciuta nella conquista del <b>nirvana</b> = esperienza del nulla.</p>
+    </div>
+    <div class="card s-card">
+      <div class="card-title s-color">Cos'è il nirvana</div>
+      <p>Non è un concetto positivo (non indica una realtà sostanziale come il divino), né è morte, né è nulla assoluto: è un <b>concetto relativo</b> — si comprende solo mettendolo in relazione con ciò che nega. È la negazione del mondo fenomenico, delle sue forme (spazio/tempo), l'estinzione della volontà, di tutto il dolore e le inquietudini. Per i saggi che lo raggiungono: «pace, quiete dell'animo, calma del mare, profondo riposo, incrollabile fiducia e letizia» — un «<b>oceano di serenità</b>».</p>
+    </div>
+  </div>
+</div>
+
+<div id="s-critiche" class="section reveal">
+  <div class="section-title s-color">Critiche al sistema di Schopenhauer</div>
+  <div class="card s-card">
+    <p>La parte più criticata è la <b>teoria dell'ascesi</b>.</p>
+  </div>
+  <div class="flow-chain reveal">
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">Contraddizione interna</div>
+      <div class="flow-body">Se la volontà si identifica con l'essenza del reale, l'Assoluto, l'infinito — <b>come può l'asceta annullarla?</b> Come si può ritenere che la volontà, la cui essenza è il volere, a un certo punto non voglia più sé stessa?</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">Chiusura dell'io</div>
+      <div class="flow-body">La fuga ascetica dalla vita è un'avventura individuale che finisce con la chiusura dell'io in sé stesso — e questo <b>contrasta</b> con l'ideale etico della pietà verso il prossimo che soffre (proposto poco prima).</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">Altre vie possibili</div>
+      <div class="flow-body">Il pessimismo non conduce necessariamente all'ascetismo: può avere altri esiti più vicini al pensiero occidentale, come quello di <b>Leopardi</b> nella <em>Ginestra</em> o di <b>Camus</b> nella <em>Peste</em>.</div>
+    </div>
+    <div class="flow-arrow s-arr">↓</div>
+    <div class="flow-node s-node">
+      <div class="flow-num s-color">Mancanza di coerenza autobiografica</div>
+      <div class="flow-body">Schopenhauer non ha mai intrapreso la via dell'ascesi nella propria vita — il che priva la sua filosofia della <b>testimonianza viva del suo autore</b> e rende il suo pessimismo «poco sincero».</div>
+    </div>
+  </div>
+  <div class="callout s-callout reveal" style="margin-top:14px">
+    <b>I punti di forza riconosciuti</b>
+    1. Denuncia coraggiosa della realtà del dolore. 2. Portata demistificatrice del suo filosofare. 3. Profondità delle analisi a livello di fenomenologia della condizione umana.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ KIERKEGAARD ══════════════════════════════════ -->
+<div class="chapter reveal" style="margin-top:80px;">
+  <div style="width:40px;height:3px;background:var(--k);margin-bottom:20px;border-radius:2px;"></div>
+  <div class="chapter-eyebrow k-color">III — Kierkegaard</div>
+  <h2 class="chapter-title k-color">Søren Kierkegaard</h2>
+  <div class="chapter-meta">1813–1855 · Il filosofo dell'esistenza, dell'angoscia e della fede paradossale</div>
+</div>
+
+<div id="k-vita" class="section reveal">
+  <div class="section-title k-color">Vita, ricezione e tre rapporti fondamentali</div>
+  <div class="card k-card">
+    <p>Nasce nel <b>1813 a Copenaghen</b> in Danimarca. Figura isolata rispetto alle tendenze filosofiche europee della prima metà dell'800: la sua fama rimane confinata in Danimarca fino ai primi anni del '900. Solo dopo la Prima Guerra Mondiale acquista fama internazionale — gli studiosi parlano di «<b>rinascita di Kierkegaard</b>».</p>
+    <p>La sua immagine di oppositore di Hegel e dell'idealismo è stata costruita principalmente <em>dopo</em> la sua riscoperta nel '900. Quando prese posizione contro Hegel, lo fece o privatamente nel suo <em>Diario</em> o nel dibattito culturale interno alla chiesa luterana danese. Si è sempre sentito più vicino alla teologia che alla filosofia.</p>
+  </div>
+  <div class="card k-card reveal">
+    <div class="card-title k-color">I tre rapporti fallimentari (chiave autobiografica)</div>
+    <p>Le sue vicende autobiografiche si intrecciano con il suo pensiero. Tre episodi cruciali, tre rapporti fondamentali — tutti fallimentari nel senso che lui li percepisce come tali:</p>
+    <ul class="deflist">
+      <li><b>Col padre</b> — incapacità di mantenersi all'altezza delle sue aspettative</li>
+      <li><b>Con la fidanzata Regine Olsen</b> — incapacità di dare vita a una famiglia normale, di sposare la donna che amava</li>
+      <li><b>Col vescovo Mynster della chiesa luterana danese</b> — incapacità di incidere concretamente e positivamente sulla Chiesa del suo tempo</li>
+    </ul>
+    <p>Questi eventi non contano in sé, ma nel modo in cui lui li percepisce: rivelano il tratto essenziale del suo pensiero. Non ricerca verità oggettive, generali e astratte, ma una verità propria di ognuno. <b>«La soggettività è la verità»</b>.</p>
+  </div>
+  <div class="card k-card reveal">
+    <div class="card-title k-color">Opere principali</div>
+    <ul class="deflist">
+      <li><b>1841</b> — Tesi di laurea: <em>Il concetto di ironia in Socrate</em></li>
+      <li><b>1843</b> — <em>Aut-Aut</em> (sotto pseudonimo: Victor Eremita)</li>
+      <li><b>1843</b> — <em>Timore e tremore</em> (sotto pseudonimo: Johannes de silentio)</li>
+      <li><b>1844</b> — <em>Il concetto dell'angoscia</em></li>
+      <li><b>1845</b> — <em>Stadi sul cammino della vita</em></li>
+      <li><b>1849</b> — <em>La malattia mortale</em></li>
+    </ul>
+  </div>
+</div>
+
+<div id="k-socrate" class="section reveal">
+  <div class="section-title k-color">L'eredità socratica e la comunicazione d'esistenza</div>
+  <div class="card k-card">
+    <p>Kierkegaard critica la comunicazione filosofica del suo tempo per il suo <b>«anonimato»</b>: non che le opere non riportino il nome dell'autore, ma che l'autore e il suo modo di vivere non siano coerenti con i contenuti delle proprie opere. I filosofi sistematici (come Hegel) non sanno realizzare nella vita quotidiana il messaggio trasmesso nelle loro opere.</p>
+    <p>Il modello opposto è <b>Socrate</b>: rifiuta di scappare quando i discepoli glielo propongono, e sceglie di andare incontro alla morte piuttosto che rinnegare il suo insegnamento fondato sulla giustizia e il rispetto delle leggi. È l'esempio più evidente di una compenetrazione tra vita e pensiero.</p>
+  </div>
+  <div class="card k-card reveal">
+    <div class="card-title k-color">L'ironia socratica e la funzione maieutica</div>
+    <p>Kierkegaard nella sua tesi di laurea si concentra sull'<b>ironia socratica</b> e sulla sua funzione dissimulatrice: Socrate si finge ignorante per nascondere la propria sapienza. Questa sapienza non consiste nel possedere un qualche contenuto di verità, ma nella consapevolezza della propria ignoranza. Fingendo di non sapere, Socrate spinge l'interlocutore a esporre le proprie conoscenze e poi, pungolando e interrogando, lo fa cadere in contraddizione fino a fargli ammettere la propria ignoranza — e da lì l'interlocutore può intraprendere la via di ricerca della verità.</p>
+    <p>La verità non è un sapere concluso e dogmatico trasferibile dall'uno all'altro, ma un <b>costante impegno di ricerca personale</b>. È il modello da contrapporre alla filosofia sistematica che pretende di consegnare dottrine universalmente valide.</p>
+  </div>
+  <div class="quote k-quote reveal">
+    <div class="quote-text">«Non può esistere una verità oggettiva e impersonale — non perché la verità non esista, ma perché la si può cogliere solo percorrendo una via soggettiva. La verità non è mai verità in sé o per sé, ma è sempre una verità per qualcuno».</div>
+    <div class="quote-source">Kierkegaard</div>
+  </div>
+</div>
+
+<div id="k-hegel" class="section reveal">
+  <div class="section-title k-color">Critica sistematica a Hegel — 4 fronti</div>
+
+  <div class="flow-chain">
+    <div class="flow-node k-node reveal">
+      <div class="flow-num k-color">① Critica alla necessità e difesa del singolo</div>
+      <div class="flow-body">Per Hegel la storia è universale e razionale, e il suo svolgimento è dettato dalla necessità logica. Le singole esistenze vengono assorbite nel concetto di «umanità», e il singolo ha senso solo dentro l'universale. <b>Kierkegaard rovescia questa prospettiva</b>: «Hegel ha trasformato il genere dell'uomo in genere animale, perché negli animali il genere è superiore al singolo individuo, mentre nel genere umano il singolo è superiore al genere». L'esistenza del singolo è superiore alla ragione e non può essere ridotta a una realtà governata da logica e necessità: l'agire umano si trova sempre di fronte a un numero indefinito di possibili scelte, e ciò che accade nell'esistenza individuale non può essere determinato a priori.</div>
+    </div>
+    <div class="flow-arrow k-arr">↓</div>
+    <div class="flow-node k-node reveal">
+      <div class="flow-num k-color">② Critica alla riflessione oggettiva</div>
+      <div class="flow-body">Quando si interpreta la questione della verità in termini oggettivi (la verità come oggetto con cui il soggetto si rapporta), si privilegia il <em>«che cosa»</em>. Kierkegaard imposta la questione in termini soggettivi: ciò che conta davvero è il rapporto tra la verità e il soggetto — non il <em>«che cosa»</em> ma il <em>«come»</em>. Questo significa privilegiare l'<b>esistenza sull'essenza</b>. Si passa da una fenomenologia dello spirito (Hegel: studio delle manifestazioni dello spirito universale) a una <b>fenomenologia dell'esistenza</b> (Kierkegaard: analisi delle vite e manifestazioni esistenziali a cui conducono le scelte individuali).</div>
+    </div>
+    <div class="flow-arrow k-arr">↓</div>
+    <div class="flow-node k-node reveal">
+      <div class="flow-num k-color">③ Critica alla dialettica hegeliana</div>
+      <div class="flow-body">Alla dialettica hegeliana (<b>et...et</b>: tesi e antitesi si conservano nella sintesi) Kierkegaard oppone la sua (<b>aut...aut</b>: alternativa inesauribile tra opzioni che si escludono reciprocamente). L'«et...et» è possibile solo nel pensiero astratto. L'esistenza concreta non conosce sintesi: chi sceglie di sposarsi rinuncia per sempre allo scapolo, chi sceglie di fare l'astronomo non potrà fare anche il medico. Il passaggio da una possibilità all'altra è un <em>salto</em>, non uno sviluppo dialettico.</div>
+    </div>
+    <div class="flow-arrow k-arr">↓</div>
+    <div class="flow-node k-node reveal">
+      <div class="flow-num k-color">④ Critica al ruolo della religione</div>
+      <div class="flow-body">Per Hegel la religione è il modo in cui l'Assoluto presenta sé stesso «sotto forma di rappresentazione» — è un momento dello Spirito. Per Kierkegaard la religione è invece pensata dal punto di vista dell'<b>individuo concreto</b>: è allo stesso tempo speranza, inquietudine e paradosso. Di fronte all'assoluto emergono la fragilità, le sofferenze e le debolezze dell'essere umano. Solo il Cristianesimo costituisce un'ancora di salvezza perché insegna l'unica vera dottrina dell'esistenza.</div>
+    </div>
+  </div>
+  <div class="callout k-callout reveal" style="margin-top:16px">
+    <b>Rivalutazione della categoria di possibilità</b>
+    Per Kierkegaard l'esistenza è il regno della libertà: l'uomo è ciò che sceglie di essere, ciò che decide di diventare. Il modo di essere dell'esistenza non è la necessità (Hegel) ma la <em>possibilità</em>. Kant aveva già riconosciuto la possibilità, ma ne aveva messo in luce solo l'aspetto positivo. Kierkegaard mette in luce anche il carattere negativo: ogni possibilità è «possibilità che sì» ma anche «possibilità che non» — ciò che è possibile è anche possibile che non sia. Qualunque possibilità implica la minaccia del nulla.
+  </div>
+</div>
+
+<div id="k-pseudo" class="section reveal">
+  <div class="section-title k-color">L'uso degli pseudonimi (eteronimi)</div>
+  <div class="card k-card">
+    <p>Kierkegaard usa pseudonimi per due motivi fondamentali.</p>
+    <ul class="deflist">
+      <li>Gli consentono di presentare <b>diverse scelte di vita</b> nella forma della «comunicazione d'esistenza»: non è la semplice trasmissione di una dottrina già compiuta, ma un comunicare che è allo stesso tempo un <em>agire</em> — ha il potere di trasformare l'individuo e portarlo ad agire.</li>
+      <li>Poiché la verità è soggettiva e non qualcosa di impersonale, anche il <b>modo di trasmettere la verità deve essere soggettivo</b>: deve avvenire attraverso il punto di vista di un soggetto con una personalità ben definita.</li>
+    </ul>
+    <p>Sarebbe più corretto parlare di <b>«eteronimi»</b> piuttosto che pseudonimi: sono personaggi che vanno considerati come maschere e alter-ego dell'autore, ognuno con una personalità diversa. Il fatto che Kierkegaard cambi queste maschere significa che non si identifica con nessuna di esse — e questo gli permette di raccontare l'esistenza assumendo punti di vista diversi e individuali.</p>
+  </div>
+  <div class="pills reveal">
+    <div class="pill k-pill">Victor Eremita (curatore di Aut-Aut)</div>
+    <div class="pill k-pill">A (lo stadio estetico)</div>
+    <div class="pill k-pill">Wilhelm il giudice (stadio etico)</div>
+    <div class="pill k-pill">Johannes de silentio (Timore e tremore)</div>
+    <div class="pill k-pill">Vigilius Haufniensis (Concetto dell'angoscia)</div>
+    <div class="pill k-pill">Anti-Climacus (La malattia mortale)</div>
+  </div>
+</div>
+
+<div id="k-poss" class="section reveal">
+  <div class="section-title k-color">La categoria della possibilità e il «discepolo dell'angoscia»</div>
+  <div class="card k-card">
+    <p>Tutta la vita di Kierkegaard è vissuta sotto il segno della minaccia del nulla che ogni alternativa esistenziale porta con sé. In tutti gli eventi egli vede alternative terribili che lo paralizzano. Incarna la figura del <b>«discepolo dell'angoscia»</b> — colui che sente gravare su di sé le possibilità annientatrici e terribili di ogni alternativa.</p>
+    <p>Il peso di queste possibilità fa sì che la sua esistenza resti al <b>punto zero</b>: un'indecisione permanente, un equilibrio instabile tra alternative opposte. È questa la «scheggia della carne» di cui parla — l'impossibilità di ridurre la propria vita a un compito preciso, di scegliere in modo definitivo, di riconoscersi e attuarsi in una possibilità unica.</p>
+    <p>Tuttavia, anche la <b>contemplazione</b> delle possibilità fondamentali che si offrono all'uomo ha valore: da qui l'analisi dei tre stadi dell'esistenza — le alternative fondamentali che ogni uomo è chiamato ad affrontare.</p>
+  </div>
+</div>
+
+<div id="k-estetico" class="section reveal">
+  <div class="section-title k-color">Stadio estetico — La vita del godimento</div>
+  <div class="card k-card">
+    <p>La vita estetica ha l'obiettivo di cogliere ogni possibilità di godimento, trarre piacere da tutte le situazioni. L'esteta vive senza riflettere (o riflette solo per aumentare il proprio piacere, anticipandolo o ricordandolo). <b>Rifiuta ogni legame</b> (matrimonio, impegno professionale) per restare aperto a tutte le occasioni di godimento.</p>
+    <p>La vita estetica non tollera la ripetizione e la monotonia della quotidianità: è propria di chi vive in una ricerca continua del bello e dell'attraente — rifiuta tutto ciò che è noioso, monotono, ripetitivo.</p>
+    <p>L'esteta, perdendosi nelle infinite possibilità, <b>manipola sé stesso</b> oltre che gli altri: non decide mai chi essere, lascia che siano gli eventi esterni a dominare la sua storia e dunque la sua identità. Questa mancanza di identità si trasforma in perdita di senso della vita: la noia diventa disperazione, che nasce dall'incapacità di raggiungere qualunque fine.</p>
+    <p>La vita estetica è il tentativo di <b>sottrarsi al fluire del tempo senza riuscire a pervenire a una vera eternità</b> — tentativo di sfuggire al finito senza raggiungere l'autentica infinità.</p>
+  </div>
+</div>
+
+<div id="k-dg" class="section reveal">
+  <div class="section-title k-color">Le due figure dello stadio estetico</div>
+  <div class="grid-2">
+    <div class="card k-card">
+      <div class="card-title k-color">Don Giovanni — il seduttore sensuale</div>
+      <p>Incarna la <b>sensualità pura</b>: gode del piacere fisico, del possesso materiale. Vive passando da una conquista all'altra nel continuo rinnovarsi del piacere della seduzione. Affronta la vita con atteggiamento giocoso e ironico, insegue il godimento immediato. Vive costantemente nell'istante, assecondando i propri desideri senza mai valutarne le conseguenze.</p>
+      <p>La sua vita è <b>a-morale</b> (non immorale): non si chiede se le sue azioni siano morali o no — è al di fuori della categoria etica, che si applica solo a chi è capace di compiere scelte consapevoli.</p>
+      <p>Non desidera le donne come individualità particolari ma persegue la femminilità in universale. Ma «una somma di istanti non costituisce l'eternità» — e la ripetizione dell'identico genera la noia. È destinato a rimanere inappagato.</p>
+      <p>Kierkegaard usa il termine «seduttore» per lui con cautela: non ha astuzia, premeditazione, riflessione. Inganna, ma senza premeditare l'inganno. Seduce unicamente in virtù della forza del desiderio — è puro impeto senza pensiero. Non ha tempo per il passato né per il futuro: vive sempre nell'attimo.</p>
+      <p>È protagonista dell'opera lirica <em>Don Giovanni</em> di Mozart: la musica è il medium adatto perché è il regno della passionalità e dell'emozione, espressa senza mediazione del pensiero.</p>
+    </div>
+    <div class="card k-card">
+      <div class="card-title k-color">Johannes — il seduttore intellettuale</div>
+      <p>Psicologia più complessa di Don Giovanni. Non cerca di conquistare molte donne diverse: si concentra su <b>Cordelia</b>. Per lui la seduzione non è un gioco dei sensi ma un <b>raffinato gioco intellettuale</b>.</p>
+      <p>Sa che il suo piacere dura finché esiste il desiderio e terminerà quando il desiderio sarà soddisfatto: non mira mai al possesso reale dell'amata, ma al <em>pensiero del possesso</em> — all'immaginare di poter ottenere ciò che vuole. Vuole prolungare il corteggiamento il più a lungo possibile, anche comportandosi in modo scostante e imprevedibile, pur di disorientare la donna. Ma quando conquista il suo cuore, la abbandona.</p>
+      <p>Usa come strumenti di seduzione la cultura, il linguaggio raffinato, l'arguzia, la finezza d'animo — qualità tipicamente maschili che attraggono le donne.</p>
+      <p>Il seduttore intellettuale arricchisce l'immagine concreta dell'amata con aspettative e fantasie: la realtà si rafforza grazie all'immaginazione che alimenta il desiderio. Ciò che gli dà piacere non è l'atto sessuale consumato, ma l'<b>anticipazione mentale</b> dei momenti in cui le difese della fanciulla cadranno.</p>
+      <p>Anche lui esita alla disperazione: l'unica scelta compiuta è di sottrarsi all'impegno — nessuna possibilità viene veramente realizzata, la vita resta priva di senso.</p>
+    </div>
+  </div>
+  <div class="callout k-callout reveal">
+    <b>L'ora della verità</b>
+    Per tutti arriva «l'ora della verità» — l'ora in cui ognuno deve togliersi la maschera e guardare in faccia la realtà per scegliere. La vita estetica non è frutto di una decisione ma è lasciarsi vivere, essere in balìa del piacere dell'attimo. Quando l'esteta avverte la disperazione e lo smarrimento, deve prendere posizione e assumersi una responsabilità: deve compiere il passaggio allo stadio etico.
+  </div>
+</div>
+
+<div id="k-etico" class="section reveal">
+  <div class="section-title k-color">Stadio etico — La vita del dovere</div>
+  <div class="card k-card">
+    <p>Lo stadio etico è caratterizzato dalla <b>scelta consapevole, dalla responsabilità e dall'impegno</b>. L'uomo etico decide di vivere conformemente a ideali morali e si assume le responsabilità che ne derivano. Il fondamento di questa vita consiste nel fatto che l'uomo <em>sceglie</em> — e ciò che sceglie è la realizzazione di sé stesso in ambito sociale e individuale.</p>
+  </div>
+  <div class="card k-card reveal">
+    <div class="card-title k-color">La figura del giudice Wilhelm</div>
+    <p>È un giudice (ruolo con impegno verso lo Stato e la comunità), marito fedele, e in <em>Aut-Aut</em> fa un'<b>apologia del matrimonio</b>. Contro i romantici che vedevano nel matrimonio una negazione del sentimento e un puro contratto, Wilhelm afferma che il matrimonio nobilita l'amore romantico: al semplice sentimento aggiunge l'impegno etico e la nobilitazione divina. Il tempo dell'innamoramento è destinato a svanire — è necessaria la <em>volontà di perseverare</em> nella propria scelta. La vera felicità può scaturire solo dalla normalità derivante dal matrimonio: è alla portata di tutti.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card k-card">
+      <div class="card-title k-color">La vera libertà</div>
+      <p>La concezione della libertà si rovescia: il senso comune la identifica con l'assenza di vincoli (e allora è l'esteta a essere libero). Per Kierkegaard è invece l'uomo etico a essere libero: la vera libertà consiste non nell'assenza di limiti, ma nella <b>possibilità di auto-determinarsi</b> — scegliere quotidianamente chi essere e mantenersi fedele alle scelte fatte.</p>
+    </div>
+    <div class="card k-card">
+      <div class="card-title k-color">Wilhelm come ideale borghese</div>
+      <p>La vita di Wilhelm (moglie dedita alle faccende domestiche, marito inserito nella vita sociale) è la rappresentazione del modello di vita borghese del suo tempo. Wilhelm incarna anche l'<b>eticità hegeliana</b>: è perfettamente inserito nelle categorie etiche di Hegel (famiglia, società civile, Stato).</p>
+    </div>
+  </div>
+  <div class="callout warn-callout reveal">
+    <b>I limiti dello stadio etico e il passaggio al religioso</b>
+    L'eticità è spesso caratterizzata da conformismo e omologazione — il rischio di una scelta solo apparentemente autentica (molti si sposano perché «si fa così»). Di fronte all'apparato di leggi e regole, l'uomo sente la tentazione del peccato. Il giudice Wilhelm scopre che i suoi peccati affondano la radice nella stessa natura umana: ogni uomo per definizione pecca. Anche nella dimensione etica si giunge alla disperazione, perché l'uomo riconosce i propri limiti come creatura finita e prova un senso di colpa per la propria inadeguatezza. L'unica via di uscita: la vita religiosa.
+  </div>
+</div>
+
+<div id="k-rel" class="section reveal">
+  <div class="section-title k-color">Stadio religioso — La scelta di Dio</div>
+  <div class="card k-card">
+    <p>Il passaggio allo stadio religioso è il più drammatico: è preannunciato dal senso di inquietudine e pentimento che nascono nella vita etica. Questi due sentimenti portano l'individuo a riconoscere la propria miseria di fronte a Dio — la distanza che separa l'uomo da Dio — e così preparano il <b>«salto verso la fede»</b>.</p>
+    <p>La fede è lo stadio in cui l'individuo va oltre i limiti imposti dalla ragione e si apre totalmente a Dio. Solo in questo modo l'uomo vince l'angoscia e la disperazione che lo costituiscono come tale. L'unico antidoto è il riconoscimento della propria miseria e l'<b>abbandono fiducioso a Dio</b> — l'unica fonte di salvezza.</p>
+  </div>
+</div>
+
+<div id="k-abramo" class="section reveal">
+  <div class="section-title k-color">La figura di Abramo e il «cavaliere della fede»</div>
+  <div class="card k-card">
+    <p>Abramo è il simbolo della vita religiosa. Dio lo chiama a portare il proprio figlio Isacco sul monte e sacrificarlo. Abramo obbedisce: sul monte lega il figlio e sta per colpirlo quando un angelo lo ferma («ora è chiara la tua devozione») — e compare un capro da sacrificare. Da quel giorno il suo occhio si fa sempre più cupo, perché ha conosciuto l'aspetto più terribile di Dio.</p>
+    <p>Abramo è scelto come simbolo perché si trova di fronte a un <b>aut-aut assoluto</b>: continuare a rispettare la legge etica (non uccidere il proprio figlio) oppure abbandonarsi alla volontà imperscrutabile di Dio, cancellando l'etica in nome di un fine superiore e sconosciuto. Sceglie Dio — ma la sua scelta è irrazionale, assurda, paradossale.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card k-card">
+      <div class="card-title k-color">La sospensione teleologica dell'etica</div>
+      <p>La vita religiosa implica una <b>sospensione «teleologica»</b> (finalistica) dell'etica: le norme etiche vengono sospese in nome di un fine superiore — sconosciuto, garantito solo da Dio. L'etica è una forma di esistenza in cui il singolo, uniformandosi a leggi e consuetudini, diventa parte di una comunità. La scelta religiosa è invece una scelta di <b>solitudine</b>: per il suo carattere di assurdità non è condivisibile.</p>
+    </div>
+    <div class="card k-card">
+      <div class="card-title k-color">Il silenzio di Abramo</div>
+      <p>Quando sceglie di compiere il sacrificio, Abramo non ne parla né alla moglie, né al servo, né allo stesso Isacco. La sua decisione non è razionale e quindi è <b>incomunicabile</b>. Non può essere certo che la sua azione non sia empia. La necessità dell'abbandono alla volontà divina fa sì che la vita religiosa sia profondamente angosciante — al centro c'è un rapporto personale ed esclusivo del singolo con Dio: quando si sceglie Dio, si è soli.</p>
+    </div>
+  </div>
+  <div class="card k-card reveal">
+    <div class="card-title k-color">Il «cavaliere della fede»</div>
+    <p>Colui che avendo scelto Dio si è posto come singolo individuo isolato da tutti. Per diventare cavaliere della fede, l'individuo deve accettare il paradosso di andare contro le leggi morali. Nella vita etica l'uomo sa che le sue azioni sono giuste perché si conformano a leggi universali; in quella religiosa non ha questa certezza: non sa se le sue azioni lo condurranno alla salvezza o alla dannazione eterna.</p>
+    <p>«L'individuo non può ricevere che da sé stesso una spiegazione» — nessuno è in grado di capirlo o dargli aiuto nel suo gesto.</p>
+  </div>
+</div>
+
+<div id="k-angoscia" class="section reveal">
+  <div class="section-title k-color">Il concetto dell'angoscia (1844)</div>
+  <div class="card k-card">
+    <p>L'esistenza si basa sulla scelta. A differenza degli animali (guidati dall'istinto e dunque non liberi), l'uomo è <b>«ex-esistenza»</b>: un essere che può uscire da sé stesso, trascendere la propria condizione e proiettarsi nel futuro. È progettualità e possibilità — è quello che decide di diventare.</p>
+    <p>La possibilità è «la più pesante delle categorie»: in essa tutto è ugualmente possibile — è «possibilità che sì» come è «possibilità che non», è possibile il bene come il male. Questa indefinitezza genera angoscia.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card k-card">
+      <div class="card-title k-color">Angoscia vs paura</div>
+      <p>La <b>paura/timore</b> si generano sempre in riferimento a qualcosa di determinato: abbiamo paura <em>di qualcosa</em>. L'<b>angoscia</b> non si riferisce a nulla di preciso: è il puro sentimento della possibilità. L'uomo, nel rapportarsi alle varie alternative, non ha nessuna garanzia della loro realizzazione, si trova di fronte a scelte equivalenti ma radicalmente opposte rischiando l'errore e il peccato.</p>
+    </div>
+    <div class="card k-card">
+      <div class="card-title k-color">L'esempio di Adamo</div>
+      <p>Prima del peccato originale Adamo era libero e innocente, e ignorava il peccato. Quando Dio gli impone il divieto di mangiare la mela, si sveglia in lui il sentimento angosciante della libertà — la <b>possibilità di potere</b> fare il male. Da quel momento la possibilità del peccato è entrata nel mondo, e con essa il sentimento inquietante dell'angoscia che accompagna ogni scelta.</p>
+    </div>
+  </div>
+  <div class="callout k-callout reveal">
+    <b>L'angoscia come «realtà della libertà»</b>
+    L'angoscia testimonia il fatto che siamo liberi: nasce dall'incertezza rispetto alla bontà delle nostre azioni. La libertà si dà solo se c'è vera scelta — cioè solo se c'è la possibilità di peccare. Gli animali non provano angoscia perché guidati dall'istinto e dunque non veramente liberi. Gli angeli non la provano perché possono scegliere solo il bene. Solo l'uomo la prova: è il sentimento fondamentale dell'essere umano di fronte alla propria situazione nel mondo.
+  </div>
+</div>
+
+<div id="k-disp" class="section reveal">
+  <div class="section-title k-color">La malattia mortale — la disperazione (1849)</div>
+  <div class="card k-card">
+    <p>Se l'<b>angoscia</b> è la condizione in cui il possibile pone l'uomo di fronte al <em>mondo</em>, la <b>disperazione</b> è la condizione in cui il possibile pone l'uomo di fronte alla propria <em>interiorità</em>. Le due sono strettamente legate ma non identiche.</p>
+    <p>L'uomo è disperato quando non riesce ad accettarsi per quello che è — cercando di rifiutare il proprio essere per aspirare a uno migliore. Ma è anche disperato quando si accetta per quello che è credendosi autosufficiente e completo (è l'errore dell'uomo etico).</p>
+  </div>
+  <div class="card k-card reveal">
+    <div class="card-title k-color">La struttura del paradosso</div>
+    <p>In entrambe le situazioni la possibilità si rivela come impossibilità: non posso volermi come sono (ho la consapevolezza della mia finitezza e del peccato), né posso superare questo limite uscendo da me stesso (questo rapporto con sé fa parte della mia essenza). «Malattia mortale» non nel senso che conduce alla morte fisica, ma nel senso che consiste nel <b>vivere la morte dell'io</b>: è il tentativo impossibile di negare la possibilità dell'io, o considerandolo autosufficiente, o cercando di distruggerne la natura concreta.</p>
+    <p>La disperazione è la condizione di chi nega Dio e crede di poter dare un senso alla vita indipendentemente da lui. Ma quando si nega Dio, si annientano anche sé stessi: l'uomo può trovare una riconciliazione con sé stesso <em>solo in Dio</em>, e così recuperare un'esistenza autentica. La <b>fede</b> è l'unico antidoto alla disperazione: permette di accettarsi come colui che è nelle mani di Dio.</p>
+  </div>
+</div>
+
+<div id="k-paradosso" class="section reveal">
+  <div class="section-title k-color">La fede come paradosso e scandalo</div>
+  <div class="card k-card">
+    <p>Nella storia di Abramo c'è il massimo paradosso: secondo la legge morale un padre deve amare il proprio figlio, ma Dio ordina ad Abramo di sacrificarlo. La legge morale — che dovrebbe essere assoluta — diventa relativa rispetto al rapporto con l'Assoluto/Dio.</p>
+    <p>Paradosso deriva da <em>para-doxa</em> = «oltre l'opinione comune». La fede è un paradosso: una credenza contraria alle opinioni comuni. Ed è uno <b>«scandalo»</b>: richiede di accettare come salvifico ciò che secondo la ragione umana è amorale e irragionevole.</p>
+  </div>
+  <div class="grid-2 reveal">
+    <div class="card k-card">
+      <div class="card-title k-color">Gli «scandali» del Cristianesimo</div>
+      <ul class="deflist">
+        <li>Dio chiede di uccidere per provare la propria fede</li>
+        <li>Dio lascia morire il proprio figlio</li>
+        <li>Dio è totalmente trascendente, irraggiungibile — le sue creature si sentono sempre inadeguate</li>
+        <li>Credere che Dio abbia potuto incarnarsi in un uomo (l'eterno nel temporale, l'assoluto nel relativo)</li>
+      </ul>
+    </div>
+    <div class="card k-card">
+      <div class="card-title k-color">La fede come «aiuto che non aiuta»</div>
+      <p>Non è un cammino prestabilito, una serie di regole che libera l'uomo dall'onere della scelta: non si sostituisce a lui nel momento della decisione. Sconvolge la ragione e supera i suoi limiti. Tutti i dogmi del Cristianesimo appaiono contraddittori. La fede si può solo <em>vivere</em>, non può essere oggetto di speculazione teologica.</p>
+    </div>
+  </div>
+  <div class="card k-card reveal">
+    <div class="card-title k-color">Cristo come massima manifestazione del paradosso</div>
+    <p>Cristo è Dio che si fa carne, soffre e muore per noi: l'infinito che si congiunge al finito, l'eterno che fa irruzione nel tempo, l'assoluto che si lega al singolo. Quando l'uomo ha fede nella divinità di Cristo, attualizza il paradosso del Cristianesimo — la venuta di Dio nel mondo. Per questo la fede si può solo vivere, non speculare.</p>
+  </div>
+  <div class="callout k-callout reveal">
+    <b>Il «Cristianesimo della croce» e l'ateismo cristiano</b>
+    Kierkegaard segue il Protestantesimo e rifiuta di assegnare alla fede un ruolo solo rassicuratorio. Il filosofo Ricoeur ha detto che il suo è un «Cristianesimo della croce», più che della Pasqua o della Pentecoste — caratterizzato più da sofferenze e angoscia che da redenzione e gioia. Per questo si scontra inevitabilmente con la chiesa luterana danese, che accusa di <em>«ateismo cristiano»</em>: il Cristianesimo lì appariva come un'abitudine — un insieme di pratiche più sociali che religiose, da cui Dio era assente. La chiesa cercava di cancellare il paradosso della fede, riducendo il messaggio di Cristo a una dottrina razionale.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════ CONFRONTO ══════════════════════════════════ -->
+<div class="chapter reveal" style="margin-top:80px;">
+  <div class="chapter-eyebrow g-color">IV — Confronto sinottico</div>
+  <h2 class="chapter-title g-color">Schopenhauer & Kierkegaard — Tabella comparativa</h2>
+  <div class="chapter-meta">Punti di contatto, divergenze e rispettive eredità filosofiche</div>
+</div>
+
+<div id="confronto" class="section reveal">
+  <div class="section-title g-color">Tavola sinottica completa</div>
+  <div style="overflow-x:auto;">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th class="s-th">Schopenhauer</th>
+          <th class="axis-th">Asse</th>
+          <th class="k-th">Kierkegaard</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="s-td">Dolore e noia (pendolo)</td>
+          <td class="axis-td">Condizione umana</td>
+          <td class="k-td">Angoscia e disperazione</td>
+        </tr>
+        <tr>
+          <td class="s-td"><b>Volontà di vivere</b> — irrazionale, inconscia, cosmica</td>
+          <td class="axis-td">Principio primo</td>
+          <td class="k-td"><b>Libertà del singolo</b> — possibilità, scelta</td>
+        </tr>
+        <tr>
+          <td class="s-td">«Il mondo è una mia rappresentazione» (via scientifica)</td>
+          <td class="axis-td">Punto di partenza</td>
+          <td class="k-td">«La soggettività è la verità» (via esistenziale)</td>
+        </tr>
+        <tr>
+          <td class="s-td">Arte → Morale → <b>Ascesi</b> (noluntas, nirvana)</td>
+          <td class="axis-td">Via d'uscita</td>
+          <td class="k-td"><b>Fede</b> — salto paradossale verso Dio (stadio religioso)</td>
+        </tr>
+        <tr>
+          <td class="s-td"><b>Ateismo</b> — Dio non esiste; l'unico assoluto è la Volontà</td>
+          <td class="axis-td">Dio</td>
+          <td class="k-td"><b>Cristianesimo della croce</b> — Dio paradossale, trascendente, esigente</td>
+        </tr>
+        <tr>
+          <td class="s-td">Pessimismo <b>cosmico</b> — il male è nell'essenza stessa del mondo</td>
+          <td class="axis-td">Tipo di pessimismo</td>
+          <td class="k-td">Pessimismo <b>esistenziale</b> — angoscia e disperazione strutturali dell'individuo</td>
+        </tr>
+        <tr>
+          <td class="s-td">Platone, Kant, Romanticismo, <b>Buddismo/Upanishad</b></td>
+          <td class="axis-td">Riferimenti</td>
+          <td class="k-td">Socrate, <b>Protestantesimo</b>, Abramo, Giobbe</td>
+        </tr>
+        <tr>
+          <td class="s-td">Volontà di vivere è <b>il</b> noumeno — il singolo è irrilevante</td>
+          <td class="axis-td">Il singolo individuo</td>
+          <td class="k-td">Il singolo è superiore al genere — <b>primato assoluto dell'individuo</b></td>
+        </tr>
+        <tr>
+          <td class="s-td">Ragione = strumento (non l'essenza del reale); la Volontà è irrazionale</td>
+          <td class="axis-td">Ragione</td>
+          <td class="k-td">Ragione incapace di comprendere la fede; la verità è soggettiva</td>
+        </tr>
+        <tr>
+          <td class="s-td">Il corpo come accesso al noumeno (autocoscienza)</td>
+          <td class="axis-td">Corpo</td>
+          <td class="k-td">L'esistenza concreta, la scelta incarnata (non il corpo come tema)</td>
+        </tr>
+        <tr>
+          <td class="s-td">Sviluppo della psicoanalisi (Freud), pensiero orientale in Occidente</td>
+          <td class="axis-td">Eredità</td>
+          <td class="k-td">Padre dell'<b>esistenzialismo</b> (Heidegger, Sartre, Camus, Jaspers)</td>
+        </tr>
+        <tr>
+          <td class="s-td">Rifiuto del suicidio; ascesi praticata dagli altri (non da lui)</td>
+          <td class="axis-td">Coerenza vitale</td>
+          <td class="k-td">Vita come testimonianza filosofica (scelte autobiografiche come temi)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="eredita" class="section reveal">
+  <div class="section-title g-color">Punti di contatto e differenze con Leopardi</div>
+  <div class="callout g-callout">
+    <b>Leopardi — il terzo del triangolo pessimistico</b>
+    Leopardi nello stesso periodo propone una visione pessimistica e disincantata della vita analoga a quella di Schopenhauer. Ma le soluzioni divergono: per Schopenhauer la via d'uscita è la negazione della volontà, la noluntas, l'ascesi. Per Leopardi — che considera la ragione l'unico strumento per vivere dignitosamente — questa via è impraticabile. La ragione deve essere intesa come piena consapevolezza della condizione dell'uomo, e su questa consapevolezza si deve costruire una solidarietà tra gli uomini (come nel finale della <em>Ginestra</em>). Anche Camus nella <em>Peste</em> propone un terzo esito — non ascesi, non fede, ma rivolta lucida e solidarietà concreta.
+  </div>
+  <div class="callout k-callout reveal" style="margin-top:14px">
+    <b>Eredità di Kierkegaard nel '900</b>
+    Le categorie di base della sua filosofia (singolo, possibilità, angoscia) anticipano i temi più caratteristici dell'<em>esistenzialismo</em> del '900: la centralità dell'individuo e della sua esistenza; l'irriducibilità dei concetti universali all'esperienza singola e irripetibile; la sostituzione dei trattati filosofici con romanzi, poesie, opere teatrali. È per questo che sembra «un filosofo del '900 vissuto nell'800». La sua influenza si dispiega su Heidegger, Sartre, Jaspers, Camus, Buber, e la teologia contemporanea.
+  </div>
+  <div class="callout warn-callout reveal" style="margin-top:14px">
+    <b>Cambia il ruolo della filosofia stessa</b>
+    Con Schopenhauer e Kierkegaard la filosofia smette di essere ricerca di fondamenti assoluti e pretesa di sistematizzare la realtà nella sua globalità — diventa analisi della finitezza della condizione umana. La ragione non viene eliminata, ma si mette in discussione la sua assolutizzazione: la filosofia analizza dimensioni dell'individuo (desiderio, corporeità, affettività) che vanno oltre i confini della razionalità pura — e sono queste le tematiche che il '900 riprenderà e svilupperà.
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+// ─── SCROLL PROGRESS ───
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (window.scrollY / h * 100) + '%';
+});
+
+// ─── REVEAL ON SCROLL ───
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal, .reveal-left').forEach(el => obs.observe(el));
+
+// ─── ACTIVE NAV ───
+const sections = document.querySelectorAll('[id]');
+const links = document.querySelectorAll('.nav-link');
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => navObs.observe(s));
+</script>
+</body>
+</html>
